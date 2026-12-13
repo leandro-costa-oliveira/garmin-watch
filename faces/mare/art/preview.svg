@@ -1,0 +1,50 @@
+<svg viewBox="0 0 416 416" width="416" height="416" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img"
+     aria-label="Domingo, 13 de dezembro, 10h30, vento de 18 nós, 72 batimentos por minuto, bateria em 86%">
+  <defs>
+    <style>text { font-family: "Barlow Condensed"; font-weight: 600; font-size: 38px; text-anchor: middle; fill: #f6fbff; } .turquoise { fill: #42efd6 } .time { font-size: 151px; font-weight: 700 } .number { font-size: 91px; font-weight: 700 } .label { font-size: 43px; font-weight: 700 }</style>
+    <clipPath id="sea"><path d="M278 27 A194 194 0 0 1 278 389 L285 320 V96 Z"/></clipPath>
+    <path id="hour" d="M208 9v7" stroke="#78b5bb" stroke-width="4"/>
+    <path id="minute" d="M208 10v5" stroke="#395a63" stroke-width="2.5"/>
+    <g id="ticks">
+      <use xlink:href="#hour"/><use xlink:href="#minute" transform="rotate(6 208 208)"/>
+      <use xlink:href="#minute" transform="rotate(12 208 208)"/>
+      <use xlink:href="#minute" transform="rotate(18 208 208)"/>
+      <use xlink:href="#minute" transform="rotate(24 208 208)"/>
+    </g>
+  </defs>
+  <circle cx="208" cy="208" r="208" fill="#060f17"/>
+  <use xlink:href="#ticks" transform="rotate(180 208 208)"/>
+  <use xlink:href="#ticks" transform="rotate(210 208 208)"/>
+  <use xlink:href="#ticks" transform="rotate(240 208 208)"/>
+  <use xlink:href="#ticks" transform="rotate(270 208 208)"/>
+  <use xlink:href="#ticks" transform="rotate(300 208 208)"/>
+  <use xlink:href="#ticks" transform="rotate(330 208 208)"/>
+  <use xlink:href="#ticks"/><use xlink:href="#ticks" transform="rotate(150 208 208)"/>
+  <g clip-path="url(#sea)">
+    <rect x="265" y="24" width="145" height="370" fill="#fa5033"/><image xlink:href="coast.png" x="273" y="54" width="130" height="335" preserveAspectRatio="none"/>
+  </g>
+  <path d="M121 74l11 22v224l-11 22 M145 78h120 M145 338h120" stroke="#284353" stroke-width="2" fill="none"/>
+  <g transform="translate(206 0)">
+    <text class="time" y="199">10</text>
+    <text class="time turquoise" y="323">30</text>
+  </g>
+  <g transform="translate(79 0)">
+    <path d="M-35 158h70 M-35 258h70" stroke="#38515f" stroke-width="2"/>
+    <text class="label turquoise" y="142">DOM</text>
+    <text class="number" y="240">13</text>
+    <text class="label turquoise" y="306">DEZ</text>
+  </g>
+  <g transform="translate(144 35)" fill="none" stroke="#42efd6" stroke-linecap="round" stroke-width="3.8">
+    <path d="M3 9h16a5 5 0 1 0-5-6 M0 16h32a6 6 0 1 0-6-7 M6 23h15a5 5 0 1 1-5 6"/>
+  </g>
+  <text x="207" y="65" style="font-size:45px">18</text>
+  <text x="246" y="64" style="font-size:34px">kn</text>
+  <path d="M110 371l-12-11a8 8 0 0 1 12-11a8 8 0 0 1 12 11Z" fill="#ff705b"/>
+  <text x="145" y="374">72</text>
+  <g transform="translate(172 351)" fill="#42efd6">
+    <rect width="28" height="17" rx="3" stroke="#42efd6" stroke-width="2.5" fill="none"/>
+    <rect x="3.5" y="3.5" width="18" height="10" rx="1"/>
+    <rect x="30" y="5" width="3" height="7" rx="1"/>
+  </g>
+  <text x="241" y="374">86%</text>
+</svg>
