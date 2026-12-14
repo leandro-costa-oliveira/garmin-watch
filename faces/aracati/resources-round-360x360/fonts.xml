@@ -1,0 +1,8 @@
+<fonts>
+    <font id="Clock" filename="Clock.fnt" antialias="true"/>
+    <font id="Date" filename="Date.fnt" antialias="true"/>
+    <font id="Metric" filename="Metric.fnt" antialias="true"/>
+    <font id="Unit" filename="Unit.fnt" antialias="true"/>
+    <font id="SleepClock" filename="SleepClock.fnt" antialias="true"/>
+    <font id="SleepDate" filename="SleepDate.fnt" antialias="true"/>
+</fonts>

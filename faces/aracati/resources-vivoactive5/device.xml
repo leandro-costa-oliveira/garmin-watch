@@ -1,0 +1,4 @@
+<drawables>
+    <bitmap id="LauncherIcon" filename="../resources/drawables/icon.png" scaleX="56" scaleY="56"/>
+    <bitmap id="Airport" filename="../resources-round-390x390/airport.png" packingFormat="png"/>
+</drawables>

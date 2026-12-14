@@ -1,0 +1,6 @@
+<drawables>
+    <bitmap id="Airport" filename="airport.png"/>
+    <bitmap id="Heart" filename="heart.png"/>
+    <bitmap id="Shoe" filename="shoe.png"/>
+    <bitmap id="RestMask" filename="mask.png"/>
+</drawables>

@@ -1,0 +1,25 @@
+<strings>
+    <string id="AppName">Aracati Run</string>
+    <string id="Unit">KM/SEM</string>
+    <string id="Decimal">,</string>
+    <string id="GoalTitle">Meta semanal de carrera (km)</string>
+    <string id="Sun">DOM</string>
+    <string id="Mon">LUN</string>
+    <string id="Tue">MAR</string>
+    <string id="Wed">MIÉ</string>
+    <string id="Thu">JUE</string>
+    <string id="Fri">VIE</string>
+    <string id="Sat">SÁB</string>
+    <string id="Jan">ENE</string>
+    <string id="Feb">FEB</string>
+    <string id="Mar">MAR</string>
+    <string id="Apr">ABR</string>
+    <string id="May">MAY</string>
+    <string id="Jun">JUN</string>
+    <string id="Jul">JUL</string>
+    <string id="Aug">AGO</string>
+    <string id="Sep">SEP</string>
+    <string id="Oct">OCT</string>
+    <string id="Nov">NOV</string>
+    <string id="Dec">DIC</string>
+</strings>

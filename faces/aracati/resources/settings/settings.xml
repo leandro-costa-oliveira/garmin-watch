@@ -1,0 +1,5 @@
+<settings>
+    <setting propertyKey="@Properties.WeeklyKm" title="@Strings.GoalTitle">
+        <settingConfig type="numeric" min="1" max="999"/>
+    </setting>
+</settings>

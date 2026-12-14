@@ -1,0 +1,3 @@
+<drawables>
+    <bitmap id="LauncherIcon" filename="../resources/drawables/icon.png" scaleX="38" scaleY="38"/>
+</drawables>

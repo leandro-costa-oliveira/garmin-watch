@@ -8,7 +8,7 @@ OUTPUT := build/$(FACE)/$(DEVICE)
 COMPILER := "$(SDK)/bin/monkeyc" -f "$(PROJECT)/monkey.jungle" -y "$(KEY)" -w -l 3
 export LD_LIBRARY_PATH := $(CURDIR)/.ciq/usr/lib/x86_64-linux-gnu$(if $(LD_LIBRARY_PATH),:$(LD_LIBRARY_PATH))
 
-.PHONY: toolchain setup manager simulator check build release run test lint package
+.PHONY: toolchain setup manager simulator check build release sim-build run test lint package
 
 build: check
 	$(COMPILER) -d "$(DEVICE)" -o "$(OUTPUT)/$(FACE).prg"
@@ -44,11 +44,15 @@ check: toolchain
 	@python3 tools/check_devices.py "$(PROJECT)/manifest.xml" "$(DEVICE)"
 	@mkdir -p "$(OUTPUT)"
 
-run: build
-	"$(SDK)/bin/monkeydo" "$(OUTPUT)/$(FACE).prg" "$(DEVICE)"
+# The simulator uses upright bitmaps even on devices with a rotated panel (fr920xt).
+sim-build: check
+	$(COMPILER) -d "$(DEVICE)_sim" -o "$(OUTPUT)/$(FACE)-sim.prg"
+
+run: sim-build
+	"$(SDK)/bin/monkeydo" "$(OUTPUT)/$(FACE)-sim.prg" "$(DEVICE)"
 
 lint: check
-	$(COMPILER) -d "$(DEVICE)" -t -o "$(OUTPUT)/tests.prg"
+	$(COMPILER) -d "$(DEVICE)_sim" -t -o "$(OUTPUT)/tests.prg"
 
 test: lint
 	./tools/test.sh "$(SDK)/bin/monkeydo" "$(OUTPUT)/tests.prg" "$(DEVICE)" -t

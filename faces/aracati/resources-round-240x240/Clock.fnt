@@ -1,0 +1,14 @@
+info face="Barlow Condensed Bold" size=88 bold=1 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=0 padding=0,0,0,0 spacing=0,0
+common lineHeight=64 base=63 scaleW=430 scaleH=64 pages=1 packed=0
+page id=0 file="Clock.png"
+chars count=10
+char id=48 x=0 y=0 width=43 height=64 xoffset=0 yoffset=0 xadvance=43 page=0 chnl=15
+char id=49 x=43 y=0 width=43 height=64 xoffset=0 yoffset=0 xadvance=43 page=0 chnl=15
+char id=50 x=86 y=0 width=43 height=64 xoffset=0 yoffset=0 xadvance=43 page=0 chnl=15
+char id=51 x=129 y=0 width=43 height=64 xoffset=0 yoffset=0 xadvance=43 page=0 chnl=15
+char id=52 x=172 y=0 width=43 height=64 xoffset=0 yoffset=0 xadvance=43 page=0 chnl=15
+char id=53 x=215 y=0 width=43 height=64 xoffset=0 yoffset=0 xadvance=43 page=0 chnl=15
+char id=54 x=258 y=0 width=43 height=64 xoffset=0 yoffset=0 xadvance=43 page=0 chnl=15
+char id=55 x=301 y=0 width=43 height=64 xoffset=0 yoffset=0 xadvance=43 page=0 chnl=15
+char id=56 x=344 y=0 width=43 height=64 xoffset=0 yoffset=0 xadvance=43 page=0 chnl=15
+char id=57 x=387 y=0 width=43 height=64 xoffset=0 yoffset=0 xadvance=43 page=0 chnl=15
