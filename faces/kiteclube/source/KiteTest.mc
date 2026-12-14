@@ -46,3 +46,26 @@ function testScreenResources(logger as Logger) as Boolean {
     Test.assertEqual(2 * ((92 * width + 208) / 416), mask.getHeight());
     return true;
 }
+
+(:test)
+function testProfileGesture(logger as Logger) as Boolean {
+    var face = new KiteView();
+    var width = Toybox.System.getDeviceSettings().screenWidth;
+    var center = width / 2;
+    var logo = width * 85 / 100;
+    var handle = width * 93 / 100;
+    Test.assert(!face.press(center, center));
+    Test.assert(!face.press(0, logo));
+    Test.assert(face.press(center, logo));
+    Test.assert(face.press(center, center));
+    Test.assert(!face.press(center, center));
+    Test.assert(face.press(center, handle));
+    face.onEnterSleep();
+    Test.assert(!face.press(center, logo));
+    face.onExitSleep();
+    Test.assert(!face.press(center, center));
+    var code = WatchUi.loadResource(Rez.Drawables.Instagram) as BitmapResource;
+    Test.assertEqual(code.getHeight(), code.getWidth());
+    Test.assert(code.getWidth() <= width * 65 / 100);
+    return true;
+}

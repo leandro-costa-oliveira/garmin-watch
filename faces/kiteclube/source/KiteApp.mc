@@ -7,6 +7,7 @@ class KiteApp extends Application.AppBase {
     }
 
     function getInitialView() as [Views] or [Views, InputDelegates] {
-        return [new KiteView()];
+        var face = new KiteView();
+        return [face, new KiteDelegate(face)];
     }
 }

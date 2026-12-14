@@ -1,12 +1,14 @@
 # Kiteclube Tremembé no Da Fit
 
+O perfil [@kiteclube](https://www.instagram.com/kiteclube/) e o QR Code ficam visíveis na própria foto. Aponte a câmera do celular para o relógio. O código é estático e não requer toque. O brilho da tela e a compressão aplicada pelo editor podem afetar a leitura.
+
 ## Instalação no LIFE
 
 1. Salve [hora no topo](life-466-hora-topo.jpg) em Fotos no iPhone. Se preferir a hora embaixo, salve [hora na base](life-466-hora-base.jpg).
 2. Aguarde o LIFE conectar no Da Fit. Na aba do relógio, abra **Mostradores do relógio → Editar** no primeiro mostrador.
-3. Selecione a foto. Centralize o recorte sem ampliar. Confira a vela, o atleta e o logotipo no círculo.
+3. Selecione a foto. Centralize o recorte sem ampliar. Confira a vela, o atleta, o logotipo e a borda branca inteira do QR Code no círculo.
 4. Use a hora branca na posição correspondente à foto. Para a hora no topo, escolha a data abaixo dela. Para a hora na base, escolha a data acima. Se faltar espaço, desative campos extras quando o editor permitir.
-5. Salve e aguarde o fim da sincronização com o relógio próximo. Confira no pulso se a hora avança e se a data não cobre a cena.
+5. Salve e aguarde o fim da sincronização com o relógio próximo. Confira no pulso se a hora avança e se a data não cobre a cena nem o QR Code. Teste a leitura com a câmera do celular.
 
 ## Compatibilidade
 

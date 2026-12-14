@@ -10,6 +10,7 @@ class KiteView extends WatchUi.WatchFace {
     private const WHITE = 0xffffff;
     private const LIME = 0xd8ff00;
     private var _sleeping as Boolean = false;
+    private var _qrStart as Number?;
     private var _dateKey as Number = -1;
     private var _date as CalendarLabel?;
     private var _windMinute as Number = -1;
@@ -41,6 +42,7 @@ class KiteView extends WatchUi.WatchFace {
 
     function onEnterSleep() as Void {
         _sleeping = true;
+        _qrStart = null;
         WatchUi.requestUpdate();
     }
 
@@ -49,7 +51,40 @@ class KiteView extends WatchUi.WatchFace {
         WatchUi.requestUpdate();
     }
 
+    // Long press on the club logo or handle. A second hold anywhere closes it.
+    function press(x as Number, y as Number) as Boolean {
+        if (_sleeping) {
+            return false;
+        }
+        if (_qrStart != null) {
+            _qrStart = null;
+        } else if (x >= px(122) && x <= px(294) && y >= px(331) && y <= px(405)) {
+            _qrStart = System.getTimer();
+        } else {
+            return false;
+        }
+        WatchUi.requestUpdate();
+        return true;
+    }
+
+    private function drawProfile(dc as Dc) as Void {
+        // Keep the existing logo and handle. Never scale a QR on the watch.
+        var qr = WatchUi.loadResource(Rez.Drawables.Instagram) as BitmapResource;
+        dc.drawBitmap(0, 0, _background);
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+        dc.fillRectangle(0, 0, _diameter, px(332));
+        dc.drawBitmap((_diameter - qr.getWidth()) / 2, px(184) - qr.getHeight() / 2, qr);
+    }
+
     function onUpdate(dc as Dc) as Void {
+        var start = _qrStart;
+        if (start != null) {
+            if (System.getTimer() - start < 15000) {
+                drawProfile(dc);
+                return;
+            }
+            _qrStart = null;
+        }
         var now = Time.now();
         var today = Gregorian.info(now, Time.FORMAT_SHORT);
         var month = today.month as Number;

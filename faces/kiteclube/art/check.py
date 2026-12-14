@@ -4,7 +4,10 @@ import sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+import zxingcpp
 from PIL import Image
+
+from instagram import PROFILE
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT.parent / "mare/art"))
@@ -12,9 +15,16 @@ from check_aod import Font, check_mask
 from screens import DIAMETERS, px
 
 
+def check_qr(path):
+    with Image.open(path) as image:
+        result = zxingcpp.read_barcode(image.convert("L"), formats=zxingcpp.BarcodeFormat.QRCode)
+        assert result and result.text == PROFILE, path
+
+
 def check_screen(size):
     directory = ROOT / f"resources-round-{size}x{size}"
     assert Image.open(directory / "drawables/background.png").size == (size, size)
+    check_qr(directory / "drawables/instagram.png")
     width, height = check_mask(directory, size)
     clock, metric, sleep, date = [Font(directory, name) for name in
                                   ("Clock", "Metric", "SleepClock", "SleepDate")]
@@ -60,6 +70,12 @@ if __name__ == "__main__":
     for index, lang in enumerate(("pt-BR", "en", "es")):
         for offset, mode in enumerate(("active", "aod"), 1):
             check_image(f"store/screens/{2*index+offset:02}-{lang}-{mode}.png", (500, 500))
+    check_image("store/screens/07-instagram.png", (500, 500))
+    check_qr(ROOT / "store/screens/07-instagram.png")
+    check_qr(ROOT / "art/instagram.png")
+    assert (ROOT / "store/listing.md").read_text().count(PROFILE) == 3
     for position in ("topo", "base"):
+        check_qr(ROOT / f"dafit/life-466-hora-{position}.jpg")
+        check_qr(ROOT / f"dafit/kiteclube-hora-{position}.jpg")
         check_image(f"dafit/life-466-hora-{position}.jpg", (466, 466))
         check_image(f"dafit/kiteclube-hora-{position}.jpg", (1080, 1080))

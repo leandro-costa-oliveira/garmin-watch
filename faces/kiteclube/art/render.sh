@@ -6,10 +6,11 @@ trap 'unlink "$config"' EXIT
 echo "<fontconfig><include>/etc/fonts/fonts.conf</include><cachedir>$PWD/../../../.ciq/font-cache</cachedir><dir>$PWD/../../mare/art</dir></fontconfig>" > "$config"
 export FONTCONFIG_FILE="$config"
 # Maré supplies the OFL Barlow fonts, BMFont generator and matching AoD mask.
-PYTHONPATH=../../mare/art python3 - <<'PY'
+PYTHONPATH="../../mare/art:${PYTHONPATH:-}" python3 - <<'PY'
 from pathlib import Path
 from shutil import copyfile
 from string import digits
+from instagram import generate as generate_qr
 from fonts import LETTERS, generate
 from screens import DIAMETERS, px, resources
 from xml.etree import ElementTree as ET
@@ -27,8 +28,14 @@ for diameter in DIAMETERS:
     draw = dest / "drawables"
     fonts.mkdir(exist_ok=True, parents=True)
     draw.mkdir(exist_ok=True)
-    for name in ("rest.png", "drawables.xml"):
-        copyfile(resources(diameter) / "drawables" / name, draw / name)
+    copyfile(resources(diameter) / "drawables/rest.png", draw / "rest.png")
+    generate_qr(draw, px(268, diameter))
+    (draw / "drawables.xml").write_text("""<drawables>
+    <bitmap id="Background" filename="background.png" compress="true"/>
+    <bitmap id="RestMask" filename="rest.png"/>
+    <bitmap id="Instagram" filename="instagram.png" compress="true"/>
+</drawables>
+""")
     specs = [
         ("Clock", "Bold", 118, digits),
         ("Metric", "SemiBold", 32, digits + "%- kn" + LETTERS),
@@ -39,4 +46,5 @@ for diameter in DIAMETERS:
             for name, style, size, chars in specs]
     (fonts / "fonts.xml").write_text("<fonts>\n" + "\n".join(tags) + "\n</fonts>\n")
 PY
+python3 instagram.py
 gjs render.js

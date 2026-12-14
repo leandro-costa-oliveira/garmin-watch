@@ -1,4 +1,5 @@
 <drawables>
     <bitmap id="Background" filename="background.png" compress="true"/>
     <bitmap id="RestMask" filename="rest.png"/>
+    <bitmap id="Instagram" filename="instagram.png" compress="true"/>
 </drawables>

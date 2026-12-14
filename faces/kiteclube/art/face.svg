@@ -13,7 +13,10 @@
     <rect width="416" height="30" fill="#0437df"/>
     <image y="15" width="416" height="202" preserveAspectRatio="none" xlink:href="tremembe.png"/>
     <rect y="14" width="416" height="9" fill="url(#fade)"/>
-    <image x="128" y="288" width="160" height="160" clip-path="url(#brand)" xlink:href="kiteclube.jpg"/>
+    <g transform="translate(208 354) scale(.87) translate(-208 -365)">
+      <image x="128" y="288" width="160" height="160" clip-path="url(#brand)" xlink:href="kiteclube.jpg"/>
+    </g>
+    <text x="208" y="396" style="font-size:23px;fill:#d8ff00">@kiteclube</text>
     <g fill="#d8ff00">
       <circle cx="208" cy="231" r="8"/>
       <circle cx="208" cy="265" r="8"/>

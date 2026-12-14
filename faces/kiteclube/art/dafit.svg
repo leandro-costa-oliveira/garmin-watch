@@ -9,7 +9,7 @@
       <stop offset="1" stop-color="#0437df" stop-opacity="0"/>
     </linearGradient>
     <g id="scene">
-      <image width="416" height="196" preserveAspectRatio="none" xlink:href="tremembe.png"/>
+      <image width="416" height="164" preserveAspectRatio="none" xlink:href="tremembe.png"/>
       <rect width="416" height="6" fill="url(#fade)"/>
     </g>
     <clipPath id="logo"><rect width="160" height="48"/></clipPath>
@@ -19,13 +19,17 @@
   </defs>
   <rect width="416" height="416"/>
   <g id="topo">
-    <rect y="112" width="416" height="39" fill="url(#sky)"/>
-    <use xlink:href="#scene" y="151"/>
-    <use xlink:href="#brand" x="128" y="342"/>
+    <rect y="100" width="416" height="18" fill="url(#sky)"/>
+    <use xlink:href="#scene" y="118"/>
+    <use xlink:href="#brand" transform="translate(71 287) scale(.83)"/>
+    <text x="139" y="347" text-anchor="middle" font-family="Barlow Condensed" font-weight="600" font-size="26" fill="#d8ff00">@kiteclube</text>
+    <image x="212" y="268" width="109" height="109" xlink:href="instagram.png"/>
   </g>
   <g id="base">
     <rect width="416" height="16" fill="#0437df"/>
     <use xlink:href="#scene" y="16"/>
-    <use xlink:href="#brand" x="128" y="210"/>
+    <use xlink:href="#brand" x="54" y="192"/>
+    <text x="134" y="264" text-anchor="middle" font-family="Barlow Condensed" font-weight="600" font-size="30" fill="#d8ff00">@kiteclube</text>
+    <image x="227" y="174" width="121" height="121" xlink:href="instagram.png"/>
   </g>
 </svg>
