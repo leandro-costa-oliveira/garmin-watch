@@ -35,3 +35,17 @@ function testMetrics(logger as Logger) as Boolean {
     Test.assertEqual("128", pulseLabel(128));
     return true;
 }
+
+(:test)
+function testScreenResources(logger as Logger) as Boolean {
+    var screen = Toybox.System.getDeviceSettings();
+    var width = screen.screenWidth;
+    var background = WatchUi.loadResource(Rez.Drawables.Background) as BitmapResource;
+    var mask = WatchUi.loadResource(Rez.Drawables.RestMask) as BitmapResource;
+    Test.assertEqual(width, screen.screenHeight);
+    Test.assertEqual(width, background.getWidth());
+    Test.assertEqual(width, background.getHeight());
+    Test.assertEqual(2 * ((180 * width + 208) / 416), mask.getWidth());
+    Test.assertEqual(2 * ((92 * width + 208) / 416), mask.getHeight());
+    return true;
+}

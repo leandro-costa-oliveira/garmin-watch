@@ -1,5 +1,3 @@
 <drawables>
-    <bitmap id="LauncherIcon" filename="icon.png"/>
-    <bitmap id="Background" filename="background.png" packingFormat="png"/>
-    <bitmap id="RestMask" filename="rest.png"/>
+    <bitmap id="LauncherIcon" filename="icon.png" scaleX="60" scaleY="60"/>
 </drawables>

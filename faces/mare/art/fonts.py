@@ -1,20 +1,19 @@
 """Build the small BMFont subsets used by Maré. Run with Python 3 and Pillow."""
-from pathlib import Path
 from string import digits
 from xml.etree import ElementTree as ET
 
 from PIL import Image, ImageDraw, ImageFont
 
-ART = Path(__file__).resolve().parent
-PROJECT = ART.parent
-OUT = PROJECT / "resources/fonts"
+from screens import DIAMETERS, PROJECT, px, resources
+
+ART = PROJECT / "art"
 LETTERS = "".join(sorted(set("".join(
     item.text for xml in PROJECT.glob("resources*/strings/strings.xml")
     for item in ET.parse(xml).getroot() if item.get("id") != "AppName"
 ))))
 
 
-def generate(name, style, size, chars):
+def generate(out, name, style, size, chars):
     font = ImageFont.truetype(ART / f"{style}.ttf", size)
     bounds = [font.getbbox(c, anchor="ls") for c in chars]
     baseline = -min(b[1] for b in bounds)
@@ -35,21 +34,27 @@ def generate(name, style, size, chars):
         lines.append(f'char id={ord(c)} x={x} y=0 width={advance} height={height} '
                      f'xoffset=0 yoffset=0 xadvance={advance} page=0 chnl=15')
         x += advance
-    image.save(OUT / f"{name}.png")
-    (OUT / f"{name}.fnt").write_text("\n".join(lines) + "\n")
+    image.save(out / f"{name}.png")
+    (out / f"{name}.fnt").write_text("\n".join(lines) + "\n")
     print(f"{name}: {width} × {height}, baseline {baseline}")
     return f'    <font id="{name}" filename="{name}.fnt" antialias="true"/>'
 
 
+FONTS = [
+    ("Clock", "Bold", 151, digits),
+    ("Day", "Bold", 91, digits),
+    ("Label", "Bold", 43, LETTERS),
+    ("Metric", "SemiBold", 34, digits + "%-APM kn"),
+    ("Wind", "SemiBold", 41, digits + " kn-"),
+    ("SleepClock", "Light", 132, digits + ":"),
+    ("SleepDate", "Light", 54, digits + " " + LETTERS),
+]
+
+
 if __name__ == "__main__":
-    OUT.mkdir(exist_ok=True)
-    fonts = [
-        generate("Clock", "Bold", 151, digits),
-        generate("Day", "Bold", 91, digits),
-        generate("Label", "Bold", 43, LETTERS),
-        generate("Metric", "SemiBold", 34, digits + "%-APM"),
-        generate("Wind", "SemiBold", 41, digits + " kn-"),
-        generate("SleepClock", "Light", 132, digits + ":"),
-        generate("SleepDate", "Light", 54, digits + " " + LETTERS),
-    ]
-    (OUT / "fonts.xml").write_text("<fonts>\n" + "\n".join(fonts) + "\n</fonts>\n")
+    for diameter in DIAMETERS:
+        out = resources(diameter) / "fonts"
+        out.mkdir(exist_ok=True, parents=True)
+        fonts = [generate(out, name, style, px(size, diameter), chars)
+                 for name, style, size, chars in FONTS]
+        (out / "fonts.xml").write_text("<fonts>\n" + "\n".join(fonts) + "\n</fonts>\n")

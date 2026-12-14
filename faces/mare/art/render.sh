@@ -11,31 +11,22 @@ cat > "$config" <<XML
 </fontconfig>
 XML
 export FONTCONFIG_FILE="$config"
-gjs -c '
-const Rsvg = imports.gi.Rsvg;
-const Cairo = imports.cairo;
-function render(name, destination, size) {
-    const surface = new Cairo.ImageSurface(Cairo.Format.ARGB32, size, size);
-    const svg = Rsvg.Handle.new_from_file(name);
-    if (destination.endsWith("background.png")) {
-        svg.set_stylesheet(new TextEncoder().encode("text, #charge { display: none }"));
-    }
-    svg.render_cairo(new Cairo.Context(surface));
-    surface.writeToPNG(destination);
-}
-render("preview.svg", "preview.png", 416);
-render("preview.svg", "../resources/drawables/background.png", 416);
-render("icon.svg", "../resources/drawables/icon.png", 60);
+python3 fonts.py
+python3 - <<'PY'
+import subprocess
+from screens import DIAMETERS, px, resources
 
-// One opaque pixel in every 2 × 2 cell. Move the mask each minute.
-const mask = new Cairo.ImageSurface(Cairo.Format.ARGB32, 360, 184);
-const dc = new Cairo.Context(mask);
-dc.setSourceRGBA(0, 0, 0, 1);
-for (let y = 0; y < 184; y += 2) {
-    for (let x = 0; x < 360; x += 2) {
-        dc.rectangle(x, y, 1, 1);
-    }
-    dc.fill();
-}
-mask.writeToPNG("../resources/drawables/rest.png");
-'
+for size in DIAMETERS:
+    out = resources(size) / "drawables"
+    out.mkdir(exist_ok=True, parents=True)
+    # Round mask dimensions up to whole two-pixel cells.
+    width = 2 * px(180, size)
+    height = 2 * px(92, size)
+    subprocess.run(["gjs", "render.js", out, str(size), str(width), str(height)], check=True)
+    (out / "drawables.xml").write_text(
+        '<drawables>\n'
+        '    <bitmap id="Background" filename="background.png" compress="true"/>\n'
+        '    <bitmap id="RestMask" filename="rest.png"/>\n'
+        '</drawables>\n'
+    )
+PY

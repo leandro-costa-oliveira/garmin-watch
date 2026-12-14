@@ -8,13 +8,18 @@ OUTPUT := build/$(FACE)/$(DEVICE)
 COMPILER := "$(SDK)/bin/monkeyc" -f "$(PROJECT)/monkey.jungle" -y "$(KEY)" -w -l 3
 export LD_LIBRARY_PATH := $(CURDIR)/.ciq/usr/lib/x86_64-linux-gnu$(if $(LD_LIBRARY_PATH),:$(LD_LIBRARY_PATH))
 
-.PHONY: toolchain setup manager simulator check build release run test lint
+.PHONY: toolchain setup manager simulator check build release run test lint package
 
 build: check
 	$(COMPILER) -d "$(DEVICE)" -o "$(OUTPUT)/$(FACE).prg"
 
 release: check
 	$(COMPILER) -d "$(DEVICE)" -r -O 2 -o "$(OUTPUT)/$(FACE)-release.prg"
+
+package: toolchain
+	@python3 tools/check_devices.py "$(PROJECT)/manifest.xml"
+	@mkdir -p "build/$(FACE)"
+	$(COMPILER) -e -r -O 2 -o "build/$(FACE)/$(FACE).iq"
 
 setup:
 	./tools/setup.sh
@@ -36,7 +41,7 @@ toolchain: $(KEY)
 	@test -f "$(PROJECT)/monkey.jungle" || { echo 'Projeto ausente em $(PROJECT)'; exit 1; }
 
 check: toolchain
-	@test -f "$$HOME/.Garmin/ConnectIQ/Devices/$(DEVICE)/compiler.json" || { echo 'Instale $(DEVICE) na aba Devices do SDK Manager (make manager).'; exit 1; }
+	@python3 tools/check_devices.py "$(PROJECT)/manifest.xml" "$(DEVICE)"
 	@mkdir -p "$(OUTPUT)"
 
 run: build
