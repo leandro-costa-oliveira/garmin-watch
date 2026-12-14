@@ -43,7 +43,7 @@
   <text x="145" y="374">72</text>
   <g transform="translate(172 351)" fill="#42efd6">
     <rect width="28" height="17" rx="3" stroke="#42efd6" stroke-width="2.5" fill="none"/>
-    <rect x="3.5" y="3.5" width="18" height="10" rx="1"/>
+    <rect id="charge" x="3.5" y="3.5" width="18" height="10" rx="1"/>
     <rect x="30" y="5" width="3" height="7" rx="1"/>
   </g>
   <text x="241" y="374">86%</text>

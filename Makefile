@@ -35,10 +35,6 @@ toolchain: $(KEY)
 	@test -x "$(SDK)/bin/monkeyc" || { echo 'Execute make setup ou defina SDK.'; exit 1; }
 	@test -f "$(PROJECT)/monkey.jungle" || { echo 'Projeto ausente em $(PROJECT)'; exit 1; }
 
-lint: toolchain
-	@mkdir -p "build/$(FACE)/check"
-	$(COMPILER) -t -o "build/$(FACE)/check/tests.prg"
-
 check: toolchain
 	@test -f "$$HOME/.Garmin/ConnectIQ/Devices/$(DEVICE)/compiler.json" || { echo 'Instale $(DEVICE) na aba Devices do SDK Manager (make manager).'; exit 1; }
 	@mkdir -p "$(OUTPUT)"
@@ -46,6 +42,8 @@ check: toolchain
 run: build
 	"$(SDK)/bin/monkeydo" "$(OUTPUT)/$(FACE).prg" "$(DEVICE)"
 
-test: check
+lint: check
 	$(COMPILER) -d "$(DEVICE)" -t -o "$(OUTPUT)/tests.prg"
-	"$(SDK)/bin/monkeydo" "$(OUTPUT)/tests.prg" "$(DEVICE)" -t
+
+test: lint
+	./tools/test.sh "$(SDK)/bin/monkeydo" "$(OUTPUT)/tests.prg" "$(DEVICE)" -t
