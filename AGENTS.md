@@ -10,6 +10,8 @@ Siga as [diretrizes visuais da Garmin](https://developer.garmin.com/brand-guidel
 |---|---|---|
 | `hero-1440x720.jpg` | 1440 × 720 px | JPEG sRGB, proporção 2:1 |
 | `cover-500x500.png` | 500 × 500 px | PNG sRGB abaixo de 300.000 bytes, fundo sólido colorido e margem de 10 px |
-| `screens/*.png` | 500 × 500 px | PNG sRGB, uma captura por arquivo. Incluir tela ativa e repouso quando disponível, nos idiomas suportados. |
+| `screens/*.png` | 500 × 500 px | PNG sRGB, uma captura por arquivo. Gere no máximo 5 capturas por mostrador, somando todos os idiomas e modos de tela. |
+
+A Garmin aceita até 5 imagens em **Screen Images**. Planeje quais telas mostrar antes de gerar os arquivos. Priorize a tela ativa e, quando disponível, o modo de repouso. A capa e o hero ficam fora dessa contagem.
 
 Confira as dimensões, o peso e a legibilidade dos arquivos finais. Preserve a proporção da tela. Mantenha os textos da loja em `store/listing.md` e o pacote compilado em `build/<nome>/<nome>.iq`, fora do Git.
