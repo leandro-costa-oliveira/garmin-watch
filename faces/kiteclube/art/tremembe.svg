@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1774" height="887" viewBox="0 0 1774 887">
+  <image width="1774" height="887" xlink:href="base.png"/>
+  <g fill="none" stroke="#020a19" stroke-linecap="round" stroke-width="4.6">
+    <!-- Linhas de comando nas pontas da barra e duas centrais de tração. -->
+    <path d="M752 561L967 134"/>
+    <path d="M763 571L1114 109"/>
+    <path d="M767 575L1182 231"/>
+    <path d="M778 584L1150 375"/>
+    <path d="M766 573L695 617" stroke-width="7"/>
+  </g>
+</svg>
