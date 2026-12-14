@@ -11,9 +11,17 @@ from pathlib import Path
 from shutil import copyfile
 from string import digits
 from fonts import LETTERS, generate
-from screens import px, resources
+from screens import DIAMETERS, px, resources
+from xml.etree import ElementTree as ET
 
-for diameter in (360, 416, 454):
+for product in ET.parse("../manifest.xml").findall("./{*}application/{*}products/{*}product"):
+    profile = Path("resources-" + product.get("id"))
+    override = Path("../../mare") / profile / "device.xml"
+    if override.exists():
+        (Path("..") / profile).mkdir(exist_ok=True)
+        copyfile(override, Path("..") / profile / "device.xml")
+
+for diameter in DIAMETERS:
     dest = Path("..") / resources(diameter).name
     fonts = dest / "fonts"
     draw = dest / "drawables"

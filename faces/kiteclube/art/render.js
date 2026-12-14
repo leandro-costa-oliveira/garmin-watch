@@ -23,7 +23,7 @@ const scene = new Cairo.ImageSurface(Cairo.Format.ARGB32, 1774, 887);
 Rsvg.Handle.new_from_file("tremembe.svg").render_cairo(new Cairo.Context(scene));
 scene.writeToPNG("tremembe.png");
 
-for (const size of [360, 416, 454]) {
+for (const size of [360, 390, 416, 454, 466]) {
     render(`../resources-round-${size}x${size}/drawables/background.png`, size, false);
 }
 render("../resources/drawables/icon.png", 70, false, true);

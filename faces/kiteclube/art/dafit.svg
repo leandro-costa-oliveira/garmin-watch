@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="416" height="416" viewBox="0 0 416 416">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#000"/>
+      <stop offset="1" stop-color="#0437df"/>
+    </linearGradient>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop stop-color="#0437df"/>
+      <stop offset="1" stop-color="#0437df" stop-opacity="0"/>
+    </linearGradient>
+    <g id="scene">
+      <image width="416" height="196" preserveAspectRatio="none" xlink:href="tremembe.png"/>
+      <rect width="416" height="6" fill="url(#fade)"/>
+    </g>
+    <clipPath id="logo"><rect width="160" height="48"/></clipPath>
+    <g id="brand" clip-path="url(#logo)">
+      <image y="-51" width="160" height="160" xlink:href="kiteclube.jpg"/>
+    </g>
+  </defs>
+  <rect width="416" height="416"/>
+  <g id="topo">
+    <rect y="112" width="416" height="39" fill="url(#sky)"/>
+    <use xlink:href="#scene" y="151"/>
+    <use xlink:href="#brand" x="128" y="342"/>
+  </g>
+  <g id="base">
+    <rect width="416" height="16" fill="#0437df"/>
+    <use xlink:href="#scene" y="16"/>
+    <use xlink:href="#brand" x="128" y="210"/>
+  </g>
+</svg>

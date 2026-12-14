@@ -2,6 +2,14 @@
 
 Cada pasta em `faces/` é um projeto Connect IQ independente, com manifesto, código Monkey C e recursos próprios.
 
+## Kiteclube Tremembé
+
+![Kiteclube Tremembé no Garmin](faces/kiteclube/store/hero-1440x720.jpg)
+
+O [Kiteclube Tremembé](faces/kiteclube/README.md) combina a cena de kitesurf em Icapuí com a hora, a data, o vento em nós e a bateria. O projeto Garmin atende a 54 perfis AMOLED circulares. Execute `make package FACE=kiteclube` para gerar o pacote da Connect IQ Store.
+
+Para o LIFE, consulte os [fundos e instruções do Da Fit](faces/kiteclube/dafit/README.md).
+
 ## Aracati Run
 
 ![Aracati Run em português no Forerunner 265](faces/aracati/art/preview.png) ![Aracati Run em repouso](faces/aracati/art/aod.png)

@@ -89,7 +89,9 @@ class KiteView extends WatchUi.WatchFace {
         dc.drawText(px(96), px(297), _metric, date.weekday + " " + date.day,
                     Graphics.TEXT_JUSTIFY_CENTER);
         var charge = System.getSystemStats().battery.toNumber();
-        dc.drawText(px(337), px(297), _metric, charge.toString() + "%", Graphics.TEXT_JUSTIFY_CENTER);
+        // Leave clearance after the battery terminal, including at 100%.
+        dc.drawText(px(charge == 100 ? 342 : 337), px(297), _metric,
+                    charge.toString() + "%", Graphics.TEXT_JUSTIFY_CENTER);
         dc.setColor(charge <= 15 ? 0xff6032 : LIME, Graphics.COLOR_TRANSPARENT);
         dc.fillRectangle(px(281), px(310), charge * px(19) / 100, px(10));
         dc.setColor(LIME, Graphics.COLOR_TRANSPARENT);
